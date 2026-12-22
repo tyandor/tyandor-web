@@ -1,28 +1,28 @@
 // tokens.css first: globals.css and every shell class below resolve through
 // the --ty-* properties it defines.
-import '@tyandor/tokens/tokens.css'
-import './globals.css'
-import { fontVariables } from '@tyandor/fonts/next'
-import { Metadata } from 'next'
-import Script from 'next/script'
-import { ThemeProvider } from './components/ThemeProvider'
-import { Navigation } from './components/Navigation'
-import { Footer } from './components/Footer'
+import "@tyandor/tokens/tokens.css";
+import "./globals.css";
+import { fontVariables } from "@tyandor/fonts/next";
+import { Metadata } from "next";
+import Script from "next/script";
+import { ThemeProvider } from "./components/ThemeProvider";
+import { Navigation } from "./components/Navigation";
+import { Footer } from "./components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: '∧∨',
-    template: '%s | ∧∨'
+    default: "∧∨",
+    template: "%s | ∧∨",
   },
-  description: 'The personal website of Tyler Andor',
+  description: "The personal website of Tyler Andor",
   openGraph: {
-    title: '∧∨',
-    description: 'The personal website of Tyler Andor',
-    url: 'https://tyandor.com',
-    siteName: '∧∨',
-    locale: 'en_US',
-    type: 'website',
-    images: [{ url: 'https://tyandor.com/og-image.png' }],
+    title: "∧∨",
+    description: "The personal website of Tyler Andor",
+    url: "https://tyandor.com",
+    siteName: "∧∨",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "https://tyandor.com/og-image.png" }],
   },
   robots: {
     index: true,
@@ -30,28 +30,32 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   twitter: {
-    title: '∧∨',
-    card: 'summary_large_image',
-    images: ['https://tyandor.com/og-image.png'],
+    title: "∧∨",
+    card: "summary_large_image",
+    images: ["https://tyandor.com/og-image.png"],
   },
   icons: {
-    shortcut: '/favicon.ico',
+    shortcut: "/favicon.ico",
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full ${fontVariables}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`h-full ${fontVariables}`}
+      suppressHydrationWarning
+    >
       <body className="flex flex-col min-h-screen bg-background text-text-primary font-body">
         {/*
           next-themes writes one class and the token contract reads it: tokens.css
@@ -68,10 +72,13 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="system"
           enableSystem
-          value={{ light: 'ty-theme-earth', dark: 'ty-theme-mcrn' }}
+          value={{ light: "ty-theme-earth", dark: "ty-theme-mcrn" }}
         >
           <Navigation />
-          <main id="main-content" className="flex-grow container mx-auto mt-2 mb-10 px-2 sm:px-4 md:px-8 py-12 shadow-2xl rounded-2xl bg-layer-01" style={{ borderRadius: "5rem" }}>
+          <main
+            id="main-content"
+            className="flex-grow container mx-auto mt-2 mb-10 px-2 sm:px-4 md:px-8 py-12"
+          >
             {children}
           </main>
           <Footer />
@@ -80,6 +87,5 @@ export default function RootLayout({
         <Script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js" />
       </body>
     </html>
-  )
+  );
 }
-
