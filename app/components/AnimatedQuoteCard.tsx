@@ -1,21 +1,25 @@
-'use client'
+"use client";
 
-import React, { useRef, useEffect } from 'react'
-import Link from 'next/link'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import React, { useRef, useEffect } from "react";
+import Link from "next/link";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface AnimatedQuoteCardProps {
-  id: string
-  quote: string
-  author: string
+  id: string;
+  quote: string;
+  author: string;
 }
 
-const AnimatedQuoteCard: React.FC<AnimatedQuoteCardProps> = ({ id, quote, author }) => {
-  const cardRef = useRef<HTMLDivElement>(null)
+const AnimatedQuoteCard: React.FC<AnimatedQuoteCardProps> = ({
+  id,
+  quote,
+  author,
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
+    gsap.registerPlugin(ScrollTrigger);
 
     gsap.fromTo(
       cardRef.current,
@@ -29,16 +33,16 @@ const AnimatedQuoteCard: React.FC<AnimatedQuoteCardProps> = ({ id, quote, author
         y: 0,
         rotateX: 0,
         duration: 1,
-        ease: 'power3.out',
+        ease: "power3.out",
         scrollTrigger: {
           trigger: cardRef.current,
-          start: 'top bottom-=100',
-          end: 'bottom center',
-          toggleActions: 'play none none reverse',
+          start: "top bottom-=100",
+          end: "bottom center",
+          toggleActions: "play none none reverse",
         },
-      }
-    )
-  }, [])
+      },
+    );
+  }, []);
 
   return (
     <Link href={`/quotes/${id}`}>
@@ -46,14 +50,13 @@ const AnimatedQuoteCard: React.FC<AnimatedQuoteCardProps> = ({ id, quote, author
         ref={cardRef}
         className="w-full my-12 p-6 text-text-primary hover:text-text-secondary transition-text"
       >
-        <blockquote className="text-3xl leading-[1.5] font-semibold italic font-serif py-10">
+        <blockquote className="text-3xl leading-[1.5] font-semibold italic py-10">
           &ldquo;{quote}&rdquo;
         </blockquote>
         <p className="text-right text-text-secondary">- {author}</p>
       </div>
     </Link>
-  )
-}
+  );
+};
 
-export default AnimatedQuoteCard
-
+export default AnimatedQuoteCard;
